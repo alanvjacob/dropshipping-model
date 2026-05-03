@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXEWAVE | Premium Smart Home & Wellness Tech</title>
+    <meta name="description" content="Discover premium smart home gadgets, wellness tech, and modern living accessories at LUXEWAVE.">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <header id="header">
+        <nav>
+            <a href="#" class="logo">LUXE<span>WAVE</span></a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#trending">Trending</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <select id="currencySelector" class="currency-selector">
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                    <option value="INR">INR (₹)</option>
+                    <option value="CAD">CAD ($)</option>
+                    <option value="AUD">AUD ($)</option>
+                </select>
+                <button class="icon-btn" id="authBtn"><i class="fas fa-user"></i></button>
+                <button class="icon-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+                <button class="icon-btn mobile-menu-btn" id="menuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Cart Sidebar & Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="closeCartBtn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <!-- Items will be injected here via JS -->
+            <div class="empty-cart-msg">Your cart is currently empty.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">$0.00</span>
+            </div>
+            <button class="btn btn-primary checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content reveal">
+                <h1 class="text-gradient">Elevate Your <br><span class="text-gradient-accent">Living Space</span></h1>
+                <p>Discover premium smart home gadgets and wellness technology designed to seamlessly integrate into your modern lifestyle.</p>
+                <div class="hero-btns">
+                    <a href="#trending" class="btn btn-primary">Shop Now</a>
+                    <a href="#categories" class="btn btn-outline">Explore Tech</a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="glow-orb"></div>
+                <div class="glow-orb cyan"></div>
+                <div class="hero-image-container">
+                    <img src="https://images.unsplash.com/photo-1558089687-f282ffcbc126?auto=format&fit=crop&w=800&q=80" alt="Premium Smart Home Speaker" class="hero-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Bento Grid -->
+        <section id="categories">
+            <div class="section-header reveal">
+                <h2 class="section-title text-gradient">Curated Ecosystems</h2>
+                <p class="section-subtitle">Everything you need for a modern, intelligent home.</p>
+            </div>
+            
+            <div class="bento-grid reveal">
+                <a href="#" class="bento-item glass bento-large">
+                    <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=600&q=80" alt="Smart Lighting">
+                    <div class="bento-content">
+                        <h3 class="bento-title">Ambient Lighting</h3>
+                        <span class="bento-link">Shop Collection <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+                
+                <a href="#" class="bento-item glass">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=400&q=80" alt="Wellness Tech">
+                    <div class="bento-content">
+                        <h3 class="bento-title">Wellness</h3>
+                        <span class="bento-link">View Tech <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+                
+                <a href="#" class="bento-item glass">
+                    <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=400&q=80" alt="Security">
+                    <div class="bento-content">
+                        <h3 class="bento-title">Security</h3>
+                        <span class="bento-link">Secure Home <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+                
+                <a href="#" class="bento-item glass bento-wide">
+                    <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=800&q=80" alt="Ergonomic Office">
+                    <div class="bento-content">
+                        <h3 class="bento-title">Ergonomic Workspace</h3>
+                        <span class="bento-link">Upgrade Office <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Trending Products -->
+        <section id="trending">
+            <div class="section-header reveal">
+                <h2 class="section-title text-gradient">Trending Now</h2>
+                <p class="section-subtitle">The most sought-after tech this week.</p>
+            </div>
+            
+            <div class="product-grid reveal">
+                <!-- Product 1 -->
+                <div class="product-card glass">
+                    <div class="product-img-wrapper">
+                        <span class="badge">Bestseller</span>
+                        <img src="https://images.unsplash.com/photo-1626379953822-ba31950e2788?auto=format&fit=crop&w=400&q=80" alt="Aura Smart Air Purifier" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Air Quality</span>
+                        <h3 class="product-name">Aura Smart Purifier V2</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span>(124)</span>
+                        </div>
+                        <div class="product-bottom">
+                            <div class="product-price discounted">
+                                <span class="old">$249.00</span>
+                                <span>$189.00</span>
+                            </div>
+                            <button class="add-to-cart-action add-to-cart" data-id="1" data-name="Aura Smart Purifier V2" data-price="189.00" data-img="https://images.unsplash.com/photo-1626379953822-ba31950e2788?auto=format&fit=crop&w=100&q=80">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card glass">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1543512214-318c7553f230?auto=format&fit=crop&w=400&q=80" alt="Sonic Massage Gun" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Wellness</span>
+                        <h3 class="product-name">Sonic Pro Massage Gun</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>(89)</span>
+                        </div>
+                        <div class="product-bottom">
+                            <div class="product-price">
+                                <span>$129.50</span>
+                            </div>
+                            <button class="add-to-cart-action add-to-cart" data-id="2" data-name="Sonic Pro Massage Gun" data-price="129.50" data-img="https://images.unsplash.com/photo-1543512214-318c7553f230?auto=format&fit=crop&w=100&q=80">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card glass">
+                    <div class="product-img-wrapper">
+                        <span class="badge" style="background: var(--accent-cyan); color: #0a0e1a;">New</span>
+                        <img src="https://images.unsplash.com/photo-1518444065439-e91be138e418?auto=format&fit=crop&w=400&q=80" alt="Lumina Desk Lamp" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Workspace</span>
+                        <h3 class="product-name">Lumina Wireless Charge Lamp</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                            <span>(42)</span>
+                        </div>
+                        <div class="product-bottom">
+                            <div class="product-price">
+                                <span>$85.00</span>
+                            </div>
+                            <button class="add-to-cart-action add-to-cart" data-id="3" data-name="Lumina Wireless Charge Lamp" data-price="85.00" data-img="https://images.unsplash.com/photo-1518444065439-e91be138e418?auto=format&fit=crop&w=100&q=80">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card glass">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1563298723-dcfebaa392e3?auto=format&fit=crop&w=400&q=80" alt="Sleep Assistant" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Sleep Tech</span>
+                        <h3 class="product-name">DreamScape White Noise</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span>(215)</span>
+                        </div>
+                        <div class="product-bottom">
+                            <div class="product-price discounted">
+                                <span class="old">$79.99</span>
+                                <span>$59.99</span>
+                            </div>
+                            <button class="add-to-cart-action add-to-cart" data-id="4" data-name="DreamScape White Noise" data-price="59.99" data-img="https://images.unsplash.com/photo-1563298723-dcfebaa392e3?auto=format&fit=crop&w=100&q=80">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Spotlight -->
+        <section id="about">
+            <div class="spotlight glass reveal">
+                <div class="spotlight-img-container">
+                    <img src="https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?auto=format&fit=crop&w=600&q=80" alt="Smart Thermostat" class="spotlight-img">
+                    <div class="feature-callout callout-1">
+                        <div class="callout-icon"><i class="fas fa-wifi"></i></div>
+                        <span>App Controlled</span>
+                    </div>
+                    <div class="feature-callout callout-2">
+                        <div class="callout-icon" style="background: var(--accent-cyan); color: #0a0e1a;"><i class="fas fa-bolt"></i></div>
+                        <span>Energy Efficient</span>
+                    </div>
+                </div>
+                <div class="spotlight-content">
+                    <h2 class="text-gradient">Intelligent Living, Simplified.</h2>
+                    <p>We source the highest quality smart home and wellness technology to create environments that adapt to your needs, improve your health, and simplify your daily routines.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Seamless integration with major voice assistants</li>
+                        <li><i class="fas fa-check-circle"></i> Premium materials and minimalist design</li>
+                        <li><i class="fas fa-check-circle"></i> Health-focused technology for better living</li>
+                    </ul>
+                    <a href="#trending" class="btn btn-outline">Shop The Collection</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section>
+            <div class="features-grid reveal">
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper"><i class="fas fa-truck-fast"></i></div>
+                    <h3>Free Global Shipping</h3>
+                    <p>On all orders over $50. Tracked and insured delivery worldwide.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper"><i class="fas fa-shield-halved"></i></div>
+                    <h3>Secure Checkout</h3>
+                    <p>256-bit encryption. We accept all major cards and crypto.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper"><i class="fas fa-rotate-left"></i></div>
+                    <h3>30-Day Returns</h3>
+                    <p>Not satisfied? Return it within 30 days for a full refund.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper"><i class="fas fa-headset"></i></div>
+                    <h3>24/7 Support</h3>
+                    <p>Our tech experts are here to help you setup your devices.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="reveal">
+            <div class="newsletter glass">
+                <div class="newsletter-inner">
+                    <h2 class="text-gradient">Join the Wave</h2>
+                    <p>Subscribe to our newsletter for early access to new tech, exclusive discounts, and smart home tips.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <input type="email" placeholder="Enter your email address" class="newsletter-input" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">LUXE<span>WAVE</span></a>
+                <p>Elevating modern living spaces with premium smart home and wellness technology.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">Smart Lighting</a></li>
+                    <li><a href="#">Wellness Tech</a></li>
+                    <li><a href="#">Security Cameras</a></li>
+                    <li><a href="#">Ergonomic Office</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Returns & Refunds</a></li>
+                    <li><a href="#">Setup Guides</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 LUXEWAVE. All rights reserved.</p>
+            <div class="payment-methods">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-apple-pay"></i>
+                <i class="fab fa-bitcoin"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal Overlay & Container -->
+    <div class="product-modal-overlay" id="productModalOverlay"></div>
+    <div class="product-modal glass" id="productModal">
+        <button class="close-modal" id="closeModalBtn"><i class="fas fa-times"></i></button>
+        <div class="modal-content" id="modalContent">
+            <!-- Content injected by JS -->
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="authModalOverlay"></div>
+    <div class="modal-box glass" id="authModal">
+        <button class="close-modal-sm" id="closeAuthBtn"><i class="fas fa-times"></i></button>
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Login</button>
+            <button class="auth-tab" data-tab="signup">Sign Up</button>
+        </div>
+        <div class="auth-forms">
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mt-1">Login</button>
+            </form>
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mt-1">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutOverlay"></div>
+    <div class="modal-box glass checkout-box" id="checkoutModal">
+        <button class="close-modal-sm" id="closeCheckoutBtn"><i class="fas fa-times"></i></button>
+        
+        <div class="checkout-steps">
+            <div class="step active" id="step1Indicator">1. Address</div>
+            <div class="step" id="step2Indicator">2. Payment</div>
+            <div class="step" id="step3Indicator">3. Done</div>
+        </div>
+
+        <div class="checkout-content">
+            <!-- Step 1: Address -->
+            <div class="checkout-step active" id="checkoutStep1">
+                <h3>Delivery Details</h3>
+                <form id="addressForm">
+                    <div class="form-group"><label>Full Name</label><input type="text" required></div>
+                    <div class="form-group"><label>Street Address</label><input type="text" required></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>City</label><input type="text" required></div>
+                        <div class="form-group"><label>ZIP Code</label><input type="text" required></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Country</label>
+                        <select required class="styled-select">
+                            <option value="">Select Country</option>
+                            <option value="US">United States</option>
+                            <option value="UK">United Kingdom</option>
+                            <option value="CA">Canada</option>
+                            <option value="AU">Australia</option>
+                            <option value="IN">India</option>
+                            <option value="EU">Europe</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 mt-1">Continue to Payment</button>
+                </form>
+            </div>
+
+            <!-- Step 2: Payment -->
+            <div class="checkout-step" id="checkoutStep2">
+                <h3>Payment Method</h3>
+                <div class="payment-methods-list">
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="card" checked>
+                        <span class="payment-box">
+                            <i class="fas fa-credit-card"></i> Credit / Debit Card
+                        </span>
+                    </label>
+                    
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="gpay">
+                        <span class="payment-box">
+                            <i class="fab fa-google-pay" style="font-size: 2rem;"></i>
+                        </span>
+                    </label>
+                    
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="cod">
+                        <span class="payment-box">
+                            <i class="fas fa-money-bill-wave"></i> Cash on Delivery
+                        </span>
+                    </label>
+                </div>
+
+                <div id="cardDetailsForm" class="card-details mt-1">
+                    <div class="form-group"><label>Card Number</label><input type="text" placeholder="0000 0000 0000 0000"></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Expiry (MM/YY)</label><input type="text" placeholder="MM/YY"></div>
+                        <div class="form-group"><label>CVC</label><input type="text" placeholder="123"></div>
+                    </div>
+                </div>
+
+                <div class="order-summary-box">
+                    <div class="summary-row"><span>Total:</span> <span id="checkoutTotalDisplay">$0.00</span></div>
+                </div>
+
+                <button id="placeOrderBtn" class="btn btn-primary w-100 mt-1">Place Order</button>
+                <button id="backToAddressBtn" class="btn btn-outline w-100 mt-1" style="margin-top: 0.5rem;">Back</button>
+            </div>
+
+            <!-- Step 3: Success -->
+            <div class="checkout-step" id="checkoutStep3" style="text-align: center; padding: 2rem 0;">
+                <div class="success-icon"><i class="fas fa-check-circle" style="color: var(--accent-cyan); font-size: 4rem; margin-bottom: 1rem;"></i></div>
+                <h3>Order Confirmed!</h3>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Thank you for shopping with LUXEWAVE. Your smart tech is on its way.</p>
+                <button id="finishOrderBtn" class="btn btn-primary w-100">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="js/app.js"></script>
+</body>
+</html>
